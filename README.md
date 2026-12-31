@@ -3,7 +3,7 @@
 Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻辱柱**) of primary-source filings, official policy announcements, engineering postmortems, outages, and community reports on Anthropic (**2023.10 – 2026.12**).
 
 - **Live Web App (GitHub Pages)**: https://edison-land.github.io/fraude/
-- **Total Archived Records**: **56** (28 Primary Sources · 28 Community Reports)
+- **Total Archived Records**: **57** (28 Primary Sources · 29 Community Reports)
 - **Single Source of Truth**: `data/threads.json` + `public/evidence/`
 - **License**: [MIT + NO CLAUDE License (`MITNC-1.0`)](./LICENSE) — permissive MIT terms for everyone except Anthropic, PBC and its crawlers/models (`ClaudeBot`, `Claude-Web`, `Claude-SearchBot`, `Claude-User`, `anthropic-ai`).
 
@@ -13,7 +13,7 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 - **Legal**: 9
 - **Reliability**: 8
 - **Quality**: 3
-- **Safety**: 10
+- **Safety**: 11
 
 ## Contributing via Issues & PRs / 通过 Issue 与 PR 维护
 
@@ -22,7 +22,7 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 3. Run `npm run verify && npm run build`.
 4. Submit a Pull Request; merging to `main` automatically verifies and deploys to GitHub Pages.
 
-## Archive Index (56 Exhibits)
+## Archive Index (57 Exhibits)
 
 | Exhibit | Date | Label | Category | Subject |
 | :--- | :--- | :--- | :--- | :--- |
@@ -60,6 +60,7 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 | EX-028 | 2026-03-09 | Policy | Primary Source | Token-Metered Sticker Shock: Claude Code Review Priced at ~$15–$25 Per Pull Request |
 | EX-029 | 2026-03-04 | Policy | Primary Source | Pentagon Brands Anthropic a 'Supply-Chain Risk' — Anthropic Sues for Emergency Stay |
 | EX-030 | 2026-03-02 | Reliability | Primary Source | Reliability Crunch: Demand Surge Crashes Claude, Pushing 90-Day Uptime Below 99% |
+| EX-057 | 2026-02-26 | Safety | Community Report | Claude Desktop Silently Downloaded and Booted the Cowork VM, Then Shared the Entire macOS Home Directory |
 | EX-031 | 2026-02-26 | Policy | Primary Source | Pentagon Ultimatum: Anthropic Refuses to Remove Surveillance & Autonomous-Weapon Guardrails |
 | EX-032 | 2026-02-23 | Policy | Primary Source | Anthropic Accuses DeepSeek, Moonshot & MiniMax of 'Industrial Distillation' — Critics Question Numbers |
 | EX-033 | 2026-01-29 | Policy | Primary Source | Transparency Report: 1.45 Million Accounts Banned in 6 Months, Only 1,700 Reversals |

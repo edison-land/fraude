@@ -2502,6 +2502,98 @@
       ]
     },
     {
+      "id": "hist-2026-02-claude-desktop-cowork-vm-home-share",
+      "exhibitNumber": "EX-057",
+      "category": "Community Report",
+      "topic": "Safety",
+      "starred": false,
+      "date": "2026-02-26",
+      "from": {
+        "name": "lefleuvekeiko26-bit",
+        "handle": "@lefleuvekeiko26-bit"
+      },
+      "to": {
+        "en": "Claude Desktop Users on macOS",
+        "zh": "macOS 上的 Claude 桌面端用户",
+        "ja": "macOS上のClaude Desktop利用者"
+      },
+      "subject": {
+        "en": "Claude Desktop Silently Downloaded and Booted the Cowork VM, Then Shared the Entire macOS Home Directory",
+        "zh": "Claude 桌面端在后台静默下载并启动 Cowork 虚拟机，并把整个 macOS 主目录共享给该虚拟机",
+        "ja": "Claude DesktopがCowork用Linux VMを黙ってダウンロードして起動し、macOSのホームディレクトリ全体を共有した"
+      },
+      "snippet": {
+        "en": "Host-side Cowork VM logs submitted in Issue #2 show Claude Desktop downloading rootfs.img on February 26, 2026, verifying it at 08:49:50 JST, and completing VM startup at 08:50:03 — nine days before the first recorded Cowork agent session. Console logs later record Shared directory: /Users/<user>.",
+        "zh": "Issue #2 提交的主机侧 Cowork 虚拟机日志显示：Claude Desktop 于 2026 年 2 月 26 日开始下载 rootfs.img，08:49:50 JST 完成校验，08:50:03 完成虚拟机启动——比第一条 Cowork 代理会话记录早 9 天。此后的控制台日志记录了 Shared directory: /Users/<user>。",
+        "ja": "Issue #2で提出されたホスト側Cowork VMログは、Claude Desktopが2026年2月26日にrootfs.imgのダウンロードを始め、08:49:50 JSTに検証し、08:50:03にVM起動を完了したことを示している。これは最初に記録されたCoworkエージェントセッションより9日早い。その後のコンソールログには Shared directory: /Users/<user> が記録されている。"
+      },
+      "body": {
+        "en": [
+          "On February 26, 2026, Claude Desktop on macOS downloaded, verified, and booted its Cowork Linux VM from ~/Library/Application Support/Claude/vm_bundles/claudevm.bundle before any recorded Cowork agent session. The community report was submitted by @lefleuvekeiko26-bit in Issue #2. Host-side logs attached to that issue record rootfs.img missing at 08:40:00 JST, the download starting at 08:40:01, checksum validation at 08:49:50, and VM startup complete at 08:50:03. The same log then shows the VM remaining connected until the app quit on March 7.",
+          "The first recorded Cowork agent session in those logs is March 7, 2026, at 20:21:57 JST, nine days after the February 26 boot. A session record from that launch lists userSelectedFolders: []. Each recorded agent spawn mounted four scoped directories — outputs, .claude, .skills, and uploads. macOS Console logs from March 24, 2026, separately record the VM-layer setting Shared directory: /Users/<user>. Those session mounts do not show personal files being read or copied, and the submitted logs do not establish that personal files were exfiltrated.",
+          "Independent public reports on anthropics/claude-code describe the same Desktop behavior. Issue #40351, filed March 28, 2026, quotes cowork_vm_swift.log as Shared directory: /Users/<user> and coworkd.log as mounted shared directory at /mnt/.virtiofs-root (root only). Issue #30972, filed March 5, 2026, reports that the Cowork VM process loaded on macOS app launch, using about 1.87 GB of RAM, without the Cowork tab being opened. Issue #22543, filed in February 2026, reports the vm_bundles rootfs.img growing to about 10 GB and regenerating after deletion.",
+          "This exhibit records the silent VM download and boot, the later home-directory share at the VM layer, and the narrower four-directory mounts used by recorded agent sessions. The VM-layer share exposed the home directory path inside the guest. Recorded agent sessions still mounted only those four scoped directories."
+        ],
+        "zh": [
+          "2026 年 2 月 26 日，macOS 上的 Claude Desktop 在尚无 Cowork 代理会话记录之前，就从 ~/Library/Application Support/Claude/vm_bundles/claudevm.bundle 下载、校验并启动了 Cowork Linux 虚拟机。该社区报告由 @lefleuvekeiko26-bit 通过 Issue #2 提交。Issue 所附主机侧日志显示：08:40:00 JST 发现 rootfs.img 缺失，08:40:01 开始下载，08:49:50 完成校验和验证，08:50:03 虚拟机启动完成。同一份日志随后显示，该虚拟机一直保持连接，直到 3 月 7 日应用退出。",
+          "这些日志中第一条 Cowork 代理会话出现在 2026 年 3 月 7 日 20:21:57 JST，比 2 月 26 日的启动晚 9 天。该次启动对应的会话记录写明 userSelectedFolders: []。日志中每一次代理进程启动都只挂载了四个限定目录：outputs、.claude、.skills 和 uploads。2026 年 3 月 24 日的 macOS 控制台日志另行记录了虚拟机层设置 Shared directory: /Users/<user>。这些会话挂载记录并未显示个人文件被读取或复制，已提交的日志也不能证明个人文件已被外传。",
+          "anthropics/claude-code 上的独立公开报告描述了同样的桌面端行为。2026 年 3 月 28 日提交的 Issue #40351 引用 cowork_vm_swift.log 中的 Shared directory: /Users/<user>，以及 coworkd.log 中的 mounted shared directory at /mnt/.virtiofs-root (root only)。2026 年 3 月 5 日提交的 Issue #30972 报告称，macOS 上启动应用后 Cowork 虚拟机进程即已加载，约占 1.87 GB 内存，而用户并未打开 Cowork 标签页。2026 年 2 月提交的 Issue #22543 报告称，vm_bundles 中的 rootfs.img 增长到约 10 GB，删除后还会再次生成。",
+          "本条目记录的是虚拟机被静默下载并启动、随后在虚拟机层共享主目录，以及已记录代理会话实际使用的四个限定目录挂载。虚拟机层共享把主目录路径暴露给了客户机。已记录的代理会话仍然只挂载上述四个限定目录。"
+        ],
+        "ja": [
+          "2026年2月26日、macOS上のClaude Desktopは、記録されたCoworkエージェントセッションがまだない段階で、~/Library/Application Support/Claude/vm_bundles/claudevm.bundle からCowork用Linux VMをダウンロードし、検証し、起動した。このコミュニティ報告は@lefleuvekeiko26-bitがIssue #2で提出した。同Issueに添付されたホスト側ログは、08:40:00 JSTにrootfs.imgの欠落、08:40:01にダウンロード開始、08:49:50にチェックサム検証、08:50:03にVM起動完了を記録している。同じログはその後、3月7日にアプリが終了するまでVMが接続されたままであることを示している。",
+          "これらのログで最初に記録されたCoworkエージェントセッションは2026年3月7日20:21:57 JSTであり、2月26日の起動から9日後である。その起動に対応するセッション記録は userSelectedFolders: [] と記している。記録された各エージェント起動は、outputs、.claude、.skills、uploads の4つの限定ディレクトリだけをマウントしていた。2026年3月24日のmacOSコンソールログは、別にVM層の設定 Shared directory: /Users/<user> を記録している。これらのセッションマウントは個人ファイルの読み取りや複製を示しておらず、提出されたログも個人ファイルが外部送信されたことを立証しない。",
+          "anthropics/claude-code上の独立した公開報告も、同じDesktopの挙動を述べている。2026年3月28日のIssue #40351は、cowork_vm_swift.logの Shared directory: /Users/<user> と、coworkd.logの mounted shared directory at /mnt/.virtiofs-root (root only) を引用している。2026年3月5日のIssue #30972は、Coworkタブを開いていなくても、macOSでアプリを起動するとCowork VMプロセスが読み込まれ、約1.87 GBのRAMを使ったと報告している。2026年2月のIssue #22543は、vm_bundlesのrootfs.imgが約10 GBまで増え、削除後に再生成されたと報告している。",
+          "この展示資料が記録するのは、VMの黙ったダウンロードと起動、その後のVM層でのホームディレクトリ共有、および記録されたエージェントセッションが使ったより狭い4ディレクトリのマウントである。VM層の共有は、ホームディレクトリのパスをゲスト内部に露出させた。記録されたエージェントセッションは、なおその4つの限定ディレクトリだけをマウントしていた。"
+        ]
+      },
+      "quotes": [
+        "rootfs.img not found, downloading...",
+        "rootfs.img.zst checksum validated",
+        "Startup complete",
+        "userSelectedFolders: []",
+        "mounts=4 (outputs, .claude, .skills, uploads)",
+        "Shared directory: /Users/<user>",
+        "mounted shared directory at /mnt/.virtiofs-root (root only)",
+        "On macOS, the Cowork virtual machine process initializes automatically when Claude Desktop launches, consuming ~1.87 GB of RAM, even when the user never clicks on or interacts with the Cowork tab at all."
+      ],
+      "attachments": [],
+      "sourceUrls": [
+        {
+          "label": {
+            "en": "Community report Issue #2, including the February–March 2026 Cowork VM logs",
+            "zh": "社区报告 Issue #2（含 2026 年 2–3 月 Cowork 虚拟机日志）",
+            "ja": "2026年2–3月のCowork VMログを含むコミュニティ報告 Issue #2"
+          },
+          "url": "https://github.com/edison-land/fraude/issues/2"
+        },
+        {
+          "label": {
+            "en": "anthropics/claude-code #40351: Shared directory /Users/<user> mounted at /mnt/.virtiofs-root",
+            "zh": "anthropics/claude-code #40351：Shared directory /Users/<user> 挂载于 /mnt/.virtiofs-root",
+            "ja": "anthropics/claude-code #40351：Shared directory /Users/<user> が /mnt/.virtiofs-root にマウント"
+          },
+          "url": "https://github.com/anthropics/claude-code/issues/40351"
+        },
+        {
+          "label": {
+            "en": "anthropics/claude-code #30972: Cowork VM loads on macOS launch without opening Cowork",
+            "zh": "anthropics/claude-code #30972：未打开 Cowork 时，macOS 启动即加载 Cowork 虚拟机",
+            "ja": "anthropics/claude-code #30972：Coworkを開かなくてもmacOS起動時にCowork VMが読み込まれる"
+          },
+          "url": "https://github.com/anthropics/claude-code/issues/30972"
+        },
+        {
+          "label": {
+            "en": "anthropics/claude-code #22543: Cowork vm_bundles grow to about 10 GB and regenerate after deletion",
+            "zh": "anthropics/claude-code #22543：Cowork vm_bundles 增至约 10 GB，删除后再次生成",
+            "ja": "anthropics/claude-code #22543：Coworkのvm_bundlesが約10 GBまで増え、削除後に再生成される"
+          },
+          "url": "https://github.com/anthropics/claude-code/issues/22543"
+        }
+      ]
+    },
+    {
       "id": "hist-2026-02-pentagon-ultimatum-dpa-standoff",
       "exhibitNumber": "EX-031",
       "category": "Primary Source",
