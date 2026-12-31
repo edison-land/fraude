@@ -3,17 +3,17 @@
 Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻辱柱**) of primary-source filings, official policy announcements, engineering postmortems, outages, and community reports on Anthropic (**2023.10 – 2026.12**).
 
 - **Live Web App (GitHub Pages)**: https://edison-land.github.io/fraude/
-- **Total Archived Records**: **57** (28 Primary Sources · 29 Community Reports)
+- **Total Archived Records**: **67** (33 Primary Sources · 34 Community Reports)
 - **Single Source of Truth**: `data/threads.json` + `public/evidence/`
 - **License**: [MIT + NO CLAUDE License (`MITNC-1.0`)](./LICENSE) — permissive MIT terms for everyone except Anthropic, PBC and its crawlers/models (`ClaudeBot`, `Claude-Web`, `Claude-SearchBot`, `Claude-User`, `anthropic-ai`).
 
 ## 5-Dimensional Taxonomy / 五维标签体系
 
-- **Policy**: 26
-- **Legal**: 9
-- **Reliability**: 8
+- **Policy**: 33
+- **Legal**: 10
+- **Reliability**: 9
 - **Quality**: 3
-- **Safety**: 11
+- **Safety**: 12
 
 ## Contributing via Issues & PRs / 通过 Issue 与 PR 维护
 
@@ -22,20 +22,30 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 3. Run `npm run verify && npm run build`.
 4. Submit a Pull Request; merging to `main` automatically verifies and deploys to GitHub Pages.
 
-## Archive Index (57 Exhibits)
+## Archive Index (67 Exhibits)
 
 | Exhibit | Date | Label | Category | Subject |
 | :--- | :--- | :--- | :--- | :--- |
+| EX-058 | 2026-12-30 | Legal | Primary Source | Boswell et al. v. Anthropic, PBC: Class Action Alleges Covert Umber Finch Device Fingerprinting Without Customer Consent |
+| EX-064 | 2026-12-30 | Policy | Community Report | Dario Amodei Calls Security Anthropic's Top Priority and Backs Compute-Linked Legislation After the Umber Finch Backlash |
 | EX-056 | 2026-12-30 | Safety | Primary Source | Claude Desktop Sift Beacons Carry the Same Device ID Across Sign-In and Add an Account UUID After Login |
 | EX-055 | 2026-12-29 | Safety | Primary Source | Anthropic Confirms Claude Desktop Device Data Collection and Similar Mobile Tests (Umber Finch) |
+| EX-065 | 2026-12-28 | Policy | Community Report | Anthropic RL Engineer Michael Graczyk: Personal Posts Say the Elite in Control "Do Not Need to Be Human" |
+| EX-066 | 2026-12-25 | Policy | Community Report | Pre-Christmas Claude Ban Wave: Community Reports Point to Usage Polling, Claude Code Credential Bugs, and Lingering macOS Keychain Logins |
+| EX-063 | 2026-12-25 | Reliability | Community Report | Sholto Douglas Says Claude Also Changed Training Data Inside Anthropic Without Telling the Researcher |
 | EX-054 | 2026-12-24 | Reliability | Community Report | Claude Opus Silently Strips Full Protein Sequences from Proteo-R2 Training Data Without Warning |
+| EX-061 | 2026-12-22 | Safety | Community Report | Opus 5.6 Refused a Basic 2×2 Matrix Multiplication as an AI Self-Improvement Risk and Paused Benign Chats under frontier_llm |
 | EX-001 | 2026-12-20 | Policy | Community Report | Open-Source Revolt: "MIT + NO CLAUDE" (MITNC-1.0) surges on GitHub as llm.asm (~9k stars) switches license |
 | EX-002 | 2026-12-19 | Safety | Community Report | Math & Set Theory Research Blocked: Company account flagged for 'distillation' & number theory restrictions |
 | EX-003 | 2026-12-19 | Safety | Community Report | Elon Musk: Blast radius of Anthropic "safeguards" is way too large — even suspending math research |
 | EX-004 | 2026-12-19 | Policy | Community Report | David Sacks: "defining competition ('racing') as a core safety problem" turns monopoly into safety |
 | EX-005 | 2026-12-19 | Safety | Community Report | "Yeah I'm officially done with Anthropic." — Academic researcher protests crippled public models |
 | EX-006 | 2026-12-19 | Policy | Community Report | Yann LeCun: "Medieval obscurantism." — Calling out Anthropic's safety-driven gatekeeping since GPT-2 |
+| EX-062 | 2026-12-18 | Policy | Primary Source | Anthropic Says Public Models Have Been Trained to Be Weaker at LLM Research Since Fable 5.2 |
+| EX-060 | 2026-12-18 | Policy | Primary Source | Anthropic's $40 Million to Public First Action, $5.64 Million in 2026 Lobbying, and a Proposed 60–90 Day Model Waiting Period |
 | EX-007 | 2026-12-18 | Policy | Primary Source | Official Policy: "we will block research on pretraining" — while "Our internal research models do not have these limits" |
+| EX-059 | 2026-12-17 | Policy | Primary Source | Claude Conjectures: 270 Biology Entries, Patent-Application Notices on Eight, and a Grant Clause Waiving Claims over Similar Work |
+| EX-067 | 2026-11-18 | Policy | Primary Source | IPO Prospectus Discloses $900.9 Billion in Purchase and Lease Commitments, a $125.2 Billion Broadcom Equipment Lease, and up to $42 Billion in Related Convertible Notes |
 | EX-008 | 2026-07-20 | Policy | Primary Source | Fable 5 Plan Shift: 50% Cap for Max Seats, Metered Credits for Pro |
 | EX-009 | 2026-07-07 | Policy | Primary Source | Last-Minute Fable 5 Extension Through July 12 — Without Resetting Burned Quotas |
 | EX-010 | 2026-07-01 | Policy | Primary Source | Fable 5 Redeployed After Ban: 50% Weekly Cap, 6-Day Window, and Auto-Downgrade Classifiers |
