@@ -3,7 +3,7 @@
 Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻辱柱**) of primary-source filings, official policy announcements, engineering postmortems, outages, and community reports on Anthropic (**2023.10 – 2026.12**).
 
 - **Live Web App (GitHub Pages)**: https://edison-land.github.io/fraude/
-- **Total Archived Records**: **52** (26 Primary Sources · 26 Community Reports)
+- **Total Archived Records**: **56** (28 Primary Sources · 28 Community Reports)
 - **Single Source of Truth**: `data/threads.json` + `public/evidence/`
 - **License**: [MIT + NO CLAUDE License (`MITNC-1.0`)](./LICENSE) — permissive MIT terms for everyone except Anthropic, PBC and its crawlers/models (`ClaudeBot`, `Claude-Web`, `Claude-SearchBot`, `Claude-User`, `anthropic-ai`).
 
@@ -11,9 +11,9 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 
 - **Policy**: 26
 - **Legal**: 9
-- **Reliability**: 7
+- **Reliability**: 8
 - **Quality**: 3
-- **Safety**: 7
+- **Safety**: 10
 
 ## Contributing via Issues & PRs / 通过 Issue 与 PR 维护
 
@@ -22,10 +22,13 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 3. Run `npm run verify && npm run build`.
 4. Submit a Pull Request; merging to `main` automatically verifies and deploys to GitHub Pages.
 
-## Archive Index (52 Exhibits)
+## Archive Index (56 Exhibits)
 
 | Exhibit | Date | Label | Category | Subject |
 | :--- | :--- | :--- | :--- | :--- |
+| EX-056 | 2026-12-30 | Safety | Primary Source | Claude Desktop Sift Beacons Carry the Same Device ID Across Sign-In and Add an Account UUID After Login |
+| EX-055 | 2026-12-29 | Safety | Primary Source | Anthropic Confirms Claude Desktop Device Data Collection and Similar Mobile Tests (Umber Finch) |
+| EX-054 | 2026-12-24 | Reliability | Community Report | Claude Opus Silently Strips Full Protein Sequences from Proteo-R2 Training Data Without Warning |
 | EX-001 | 2026-12-20 | Policy | Community Report | Open-Source Revolt: "MIT + NO CLAUDE" (MITNC-1.0) surges on GitHub as llm.asm (~9k stars) switches license |
 | EX-002 | 2026-12-19 | Safety | Community Report | Math & Set Theory Research Blocked: Company account flagged for 'distillation' & number theory restrictions |
 | EX-003 | 2026-12-19 | Safety | Community Report | Elon Musk: Blast radius of Anthropic "safeguards" is way too large — even suspending math research |
@@ -75,6 +78,7 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 | EX-046 | 2025-06-04 | Legal | Community Report | Reddit Sues Anthropic: Alleging Bots Kept Scraping After Promising to Stop |
 | EX-047 | 2025-06-03 | Policy | Community Report | Windsurf Throttled Overnight as OpenAI Acquisition Rumors Swirl |
 | EX-048 | 2025-05-15 | Legal | Community Report | Courtroom Irony: Anthropic's Lawyers Admit Claude Hallucinated a Fake Citation in Its Own Lawsuit |
+| EX-053 | 2024-09-05 | Safety | Community Report | Covert Safety Instructions in Claude API Prompts: 2023 Reports, Model Card Disclosure, and a September 2024 Reproduction |
 | EX-049 | 2024-08-20 | Legal | Primary Source | Class Action Filed: Authors Sue Anthropic Over Training Claude on Shadow Libraries |
 | EX-050 | 2024-07-25 | Policy | Community Report | ClaudeBot Hammers iFixit ~1 Million Times in 24 Hours, Sparking Crawler Backlash |
 | EX-051 | 2023-10-18 | Legal | Primary Source | First Major Copyright Suit: Music Publishers Sue Anthropic Over Verbatim Song Lyrics |
