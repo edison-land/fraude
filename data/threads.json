@@ -12,6 +12,276 @@
   },
   "threads": [
     {
+      "id": "hist-2026-12-claude-desktop-sift-device-account-link",
+      "exhibitNumber": "EX-056",
+      "category": "Primary Source",
+      "topic": "Safety",
+      "starred": false,
+      "date": "2026-12-30",
+      "from": {
+        "name": "LiteLoaderCC",
+        "handle": "claude-risk-control-report"
+      },
+      "to": {
+        "en": "Claude Desktop Users",
+        "zh": "Claude 桌面端用户",
+        "ja": "Claude Desktopの利用者"
+      },
+      "subject": {
+        "en": "Claude Desktop Sift Beacons Carry the Same Device ID Across Sign-In and Add an Account UUID After Login",
+        "zh": "Claude 桌面端 Sift 请求沿用登录前的设备标识，登录后加入账户 ID",
+        "ja": "Claude DesktopのSiftビーコンはサインイン前後で同じ端末IDを送り、ログイン後にアカウントUUIDを追加する"
+      },
+      "snippet": {
+        "en": "A sanitized December 30, 2026 capture from Claude Desktop 20.10192.1 on macOS shows Sift image requests keeping the same device ID `uu` across sign-in and adding account UUID `ui` after login.",
+        "zh": "2026 年 12 月 30 日一份来自 macOS 上 Claude Desktop 20.10192.1 的脱敏抓包显示：Sift 图片请求在登录前后沿用同一设备标识 `uu`，登录后新增账户 UUID `ui`。",
+        "ja": "2026年12月30日、macOS上のClaude Desktop 20.10192.1から得られた秘匿処理済みキャプチャは、Siftの画像リクエストがサインイン前後で同じ端末ID `uu` を保持し、ログイン後にアカウントUUID `ui` を追加することを示している。"
+      },
+      "body": {
+        "en": [
+          "A sanitized network capture published by LiteLoaderCC on December 30, 2026 shows how a request from the Claude login page could be linked to a signed-in account. The test used Claude Desktop 20.10192.1 on macOS. It documents a Sift integration separate from the Umber Finch test in Exhibit 55.",
+          "The Sift script sent two image requests to s-cdn.anthropic.com. Both returned HTTP 200. The data was in the request URLs; the GIF was the response. At login (12:19:48 UTC) the request carried 77 query parameters, including device ID `uu` and no account ID `ui`. On the new-chat page (12:20:23 UTC) the request carried 79 parameters: the same `uu`, plus account UUID `ui` and referrer `rf`. The only added keys were `ui` and `rf`. The capture notes that the same placeholder means the same original value. The second request contains `\"ui\": \"<account-uuid>\"` alongside `\"uu\": \"<device-uuid>\"`. The researcher's analysis traces `uu` to the `__ssid` cookie. Both requests also contain matching Canvas, audio, and WebGL fingerprint hashes.",
+          "Kaamel's October audit, section 6, found account IDs in Sift requests on Free and Team accounts, including one test after opting out in the app. That finding predates Umber Finch. Analytics preferences and anti-fraud controls can have different scopes. Anthropic lists Sift for fraud and abuse detection. Its cookie table lists `__ssid` as a first-party security cookie lasting 13 months. Sift's documentation explains its use for recognizing visitors. The cookie lifetime does not establish how long the server keeps the reports.",
+          "This capture shows one sign-in flow. It cannot establish how often the service links requests, what data Sift ultimately receives, or how long either company keeps it. Glistening Summit is a separate finding. Sulat found its bundled check disabled in 20.3155.2. LiteLoaderCC no longer found it in the tested 20.10192.1 macOS and Windows packages. These Sift requests do not establish that Glistening Summit transmitted a report."
+        ],
+        "zh": [
+          "LiteLoaderCC 于 2026 年 12 月 30 日公布的脱敏抓包显示，接收方可以用同一个设备标识，把登录页的请求与登录后的账户关联起来。测试环境为 macOS 上的 Claude Desktop 20.10192.1。这里记录的是 Sift，与 Exhibit 55 涉及的 Umber Finch 测试相互独立。",
+          "Sift 脚本向 s-cdn.anthropic.com 发出两次图片请求，均返回 HTTP 200。数据放在请求网址的查询参数里，GIF 是服务器返回的图片。登录页（UTC 12:19:48）的请求含 77 个查询参数，其中包括设备标识 `uu`，未见账户标识 `ui`。新对话页（UTC 12:20:23）的请求含 79 个参数：沿用同一个 `uu`，并新增账户 UUID `ui` 和来源页 `rf`。两次请求的参数名只相差 `ui` 和 `rf`。原件说明，相同占位符代表相同原值。第二次请求同时出现 `\"ui\": \"<account-uuid>\"` 与 `\"uu\": \"<device-uuid>\"`。研究者的分析指出，`uu` 来自 `__ssid` Cookie。两次请求中的 Canvas、音频和 WebGL 指纹哈希值也一致。",
+          "Kaamel 10 月审计报告第 6 节在 Free 和 Team 账户的 Sift 请求里都看到了账户 ID，其中一次测试在应用内选择退出后仍观察到该字段。这早于 Umber Finch 测试。分析偏好与反欺诈控制的适用范围可能不同。Anthropic 的子处理商名单列明 Sift 用于反欺诈及滥用检测。官方 Cookie 表将 `__ssid` 列为有效期 13 个月的第一方安全 Cookie。Sift 文档说明它用于识别访客。Cookie 有效期无法说明服务端保存报告多久。",
+          "这份抓包只覆盖一次登录流程。仅凭客户端记录，无法确定服务端实际关联请求的频率、Sift 最终收到哪些字段，或双方各自保留数据多久。Glistening Summit 是另一项检查。Sulat 的检查显示，20.3155.2 随包代码中的这项检查处于关闭状态。LiteLoaderCC 在受检的 macOS 和 Windows 20.10192.1 安装包中已找不到该组件。这两次 Sift 请求无法证明 Glistening Summit 发出过报告。"
+        ],
+        "ja": [
+          "LiteLoaderCCが2026年12月30日に公開した秘匿処理済みのネットワークキャプチャは、Claudeのログインページからのリクエストを、サインイン後のアカウントに結び付けうることを示している。試験環境はmacOS上のClaude Desktop 20.10192.1である。ここに記録されているのはSiftであり、Exhibit 55のUmber Finch試験とは別である。",
+          "Siftスクリプトは s-cdn.anthropic.com へ画像リクエストを2回送り、いずれもHTTP 200を返した。データはリクエストURLにあり、GIFは応答だった。ログイン時（UTC 12:19:48）のリクエストは77個のクエリパラメータを持ち、端末ID `uu` を含み、アカウントID `ui` はなかった。新規チャット画面（UTC 12:20:23）のリクエストは79個のパラメータを持ち、同じ `uu` に加えてアカウントUUID `ui` と参照元 `rf` があった。追加されたキーは `ui` と `rf` だけだった。キャプチャは、同じプレースホルダーが同じ元の値を意味すると記している。2回目のリクエストには `\"ui\": \"<account-uuid>\"` と `\"uu\": \"<device-uuid>\"` が並んでいる。研究者の分析は、`uu` を `__ssid` Cookieにたどっている。両方のリクエストには、一致するCanvas、音声、WebGLフィンガープリントのハッシュも含まれている。",
+          "Kaamelの10月の監査第6節は、FreeおよびTeamアカウントのSiftリクエストにアカウントIDを見つけ、アプリ内でオプトアウトした後の試験でもその項目を観測した。この発見はUmber Finchより前である。分析設定と不正対策の適用範囲は異なりうる。Anthropicは不正および濫用検出のためにSiftを掲載している。Cookie表は `__ssid` を13か月有効なファーストパーティのセキュリティCookieとしている。Siftの文書は、訪問者の識別への利用を説明している。Cookieの有効期間は、サーバーが報告をどれだけ保持するかを示さない。",
+          "このキャプチャは1回のサインインフローを示す。サービスがどれだけ頻繁にリクエストを結び付けるか、Siftが最終的にどのデータを受け取るか、いずれの会社がどれだけ保持するかは確定できない。Glistening Summitは別の発見である。Sulatは、20.3155.2に同梱されたそのチェックが無効化されていることを確認した。LiteLoaderCCは、試験した20.10192.1のmacOSおよびWindowsパッケージではもはやそれを見つけなかった。これらのSiftリクエストは、Glistening Summitが報告を送信したことを立証しない。"
+        ]
+      },
+      "quotes": [
+        "\"ui\": \"<account-uuid>\"",
+        "\"uu\": \"<device-uuid>\""
+      ],
+      "attachments": [],
+      "sourceUrls": [
+        {
+          "label": {
+            "en": "Sanitized Sift capture, Claude Desktop 20.10192.1 on macOS (Dec 30, 2026)",
+            "zh": "脱敏 Sift 抓包：macOS 上的 Claude Desktop 20.10192.1（2026-12-30）",
+            "ja": "秘匿処理済みSiftキャプチャ、macOS上のClaude Desktop 20.10192.1（2026年12月30日）"
+          },
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/1d3babd21d00e7eb2290d1c45c16bb39e97ccaab/evidence/sift/capture-2026-12-30.json"
+        },
+        {
+          "label": {
+            "en": "Capture header and sanitization notes (lines 1–6)",
+            "zh": "抓包文件头与脱敏说明（第 1–6 行）",
+            "ja": "キャプチャのヘッダーと秘匿処理の注記（1–6行）"
+          },
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/1d3babd21d00e7eb2290d1c45c16bb39e97ccaab/evidence/sift/capture-2026-12-30.json#L1-L6"
+        },
+        {
+          "label": {
+            "en": "Login-page Sift request, 12:19:48 UTC (lines 91–135)",
+            "zh": "登录页 Sift 请求，UTC 12:19:48（第 91–135 行）",
+            "ja": "ログインページのSiftリクエスト、UTC 12:19:48（91–135行）"
+          },
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/1d3babd21d00e7eb2290d1c45c16bb39e97ccaab/evidence/sift/capture-2026-12-30.json#L91-L135"
+        },
+        {
+          "label": {
+            "en": "New-chat Sift request, 12:20:23 UTC (lines 239–285)",
+            "zh": "新对话页 Sift 请求，UTC 12:20:23（第 239–285 行）",
+            "ja": "新規チャットのSiftリクエスト、UTC 12:20:23（239–285行）"
+          },
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/1d3babd21d00e7eb2290d1c45c16bb39e97ccaab/evidence/sift/capture-2026-12-30.json#L239-L285"
+        },
+        {
+          "label": {
+            "en": "LiteLoaderCC researcher analysis tracing `uu` to the `__ssid` cookie",
+            "zh": "LiteLoaderCC 研究者分析：`uu` 来自 `__ssid` Cookie",
+            "ja": "`uu` を `__ssid` CookieにたどるLiteLoaderCC研究者の分析"
+          },
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md"
+        },
+        {
+          "label": {
+            "en": "Kaamel Claude Desktop privacy audit, section 6",
+            "zh": "Kaamel Claude 桌面端隐私审计第 6 节",
+            "ja": "KaamelによるClaude Desktopプライバシー監査、第6節"
+          },
+          "url": "https://www.kaamel.com/blog/en-claude-desktop-privacy-audit"
+        },
+        {
+          "label": {
+            "en": "Anthropic subprocessors list, including Sift",
+            "zh": "Anthropic 子处理商名单（含 Sift）",
+            "ja": "Siftを含むAnthropicのサブプロセッサー一覧"
+          },
+          "url": "https://trust.anthropic.com/subprocessors"
+        },
+        {
+          "label": {
+            "en": "Anthropic cookie table listing `__ssid`",
+            "zh": "Anthropic Cookie 表（列有 `__ssid`）",
+            "ja": "`__ssid` を掲載するAnthropicのCookie表"
+          },
+          "url": "https://privacy.claude.com/en/articles/10023541-what-cookies-does-anthropic-use"
+        },
+        {
+          "label": {
+            "en": "Sift documentation on recognizing visitors",
+            "zh": "Sift 关于识别访客的文档",
+            "ja": "訪問者識別に関するSiftの文書"
+          },
+          "url": "https://developers.sift.com/docs/v204"
+        },
+        {
+          "label": {
+            "en": "Sulat note on Claude Desktop Sift and Glistening Summit (Dec 30, 2026)",
+            "zh": "Sulat 关于 Claude 桌面端 Sift 与 Glistening Summit 的记录（2026-12-30）",
+            "ja": "Claude DesktopのSiftとGlistening Summitに関するSulatの記録（2026年12月30日）"
+          },
+          "url": "https://news.sulat.com/2026/12/30/claude-desktop-sift/"
+        }
+      ]
+    },
+    {
+      "id": "hist-2026-12-claude-desktop-umber-finch-device-collection",
+      "exhibitNumber": "EX-055",
+      "category": "Primary Source",
+      "topic": "Safety",
+      "starred": true,
+      "date": "2026-12-29",
+      "from": {
+        "name": "Anthropic Help Center",
+        "handle": "support.claude.com"
+      },
+      "to": {
+        "en": "Claude Desktop, iOS, and Android Users",
+        "zh": "Claude 桌面端与 iOS、Android 用户",
+        "ja": "Claude Desktop、iOS、Androidの利用者"
+      },
+      "subject": {
+        "en": "Anthropic Confirms Claude Desktop Device Data Collection and Similar Mobile Tests (Umber Finch)",
+        "zh": "Anthropic 确认 Claude 桌面端采集设备信息，iOS 和 Android 也有类似测试（Umber Finch）",
+        "ja": "AnthropicがClaude Desktopの端末データ収集と、同様のモバイル試験を確認（Umber Finch）"
+      },
+      "snippet": {
+        "en": "In a Help Center notice updated December 29, 2026, Anthropic confirmed that Claude Desktop collected device information from December 15 to 27, and that the iOS and Android apps included code related to a similar test.",
+        "zh": "Anthropic 在 2026 年 12 月 29 日更新的帮助中心公告中确认：Claude Desktop 于 12 月 15 日至 27 日采集了设备信息，iOS 与 Android 应用也包含类似测试相关代码。",
+        "ja": "2026年12月29日に更新されたヘルプセンター告知で、AnthropicはClaude Desktopが12月15日から27日まで端末情報を収集し、iOSおよびAndroidアプリにも同様の試験に関するコードが含まれていたことを確認した。"
+      },
+      "body": {
+        "en": [
+          "In Removing a fraud prevention test from Claude, Anthropic confirmed that Claude Desktop collected device information from December 15 to 27, 2026. The exhibit date is the Help Center update. Anthropic says the test reached fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop. It excluded Team, Enterprise and API accounts, as well as Claude Code in the terminal.",
+          "The collected data varied by device. It included hashed machine IDs and hardware serial numbers, hardware specifications, disk encryption and antivirus status, VPN or proxy use, regional settings, remote access and device management status, and the presence of certain tools. Anthropic acknowledged that \"this code was broader than the test required.\" The company says the check could not control the device and did not read chats, documents, or anything users typed. It removed the code in stable desktop version 20.3155.2. Finding an Umber Finch file alone does not establish that the check ran on a particular device.",
+          "The final FAQ entry states: \"Our iOS and Android apps also included code related to a similar test.\" Anthropic says it disabled the mobile tests and would remove the code in upcoming updates. The notice does not specify which fields the mobile apps collected, when the tests ran, or how many accounts they reached, so the desktop list cannot establish what the mobile apps collected. Anthropic says it is deleting the data except where the law requires retention.",
+          "LiteLoaderCC's technical analysis identified 136 fields in an offline test of the Windows app. The offline output alone cannot establish that the app uploaded all 136 fields. BleepingComputer also covered the Windows and macOS apps."
+        ],
+        "zh": [
+          "Anthropic 在帮助中心公告《Removing a fraud prevention test from Claude》中确认，Claude Desktop 于 2026 年 12 月 15 日至 27 日采集了设备信息。本条目日期采用公告更新日。据官方说明，测试覆盖使用 Claude Desktop 的 Free、Pro、Max 和 Ultra 账户中的不足 10%，未覆盖 Team、Enterprise、API 账户或终端版 Claude Code。",
+          "采集项因设备而异，包括机器 ID、硬件序列号等标识的哈希值，硬件配置、磁盘加密及杀毒软件状态、VPN 或代理使用情况、地区设置、远程访问及设备管理状态，以及特定工具是否存在。Anthropic 承认 \"this code was broader than the test required.\" 官方称测试无法控制设备，也未读取聊天、文档或键入内容。桌面稳定版 20.3155.2 已移除相关代码。仅发现 Umber Finch 文件，并不能证明某台设备实际运行了该项检查。",
+          "FAQ 最后一问写明：\"Our iOS and Android apps also included code related to a similar test.\" 官方称手机端测试已关闭，相关代码将通过后续更新移除。公告未列明移动端采集字段、测试时段或覆盖比例，因此不能把桌面端数据清单直接套用到手机端。官方称正在删除相关数据，依法须保留的情况除外。",
+          "LiteLoaderCC 的技术分析记录了 Windows 样本离线测试中的 136 个字段。离线输出无法证明这些字段全部上传。BleepingComputer 也对 Windows 和 macOS 版本作了报道。"
+        ],
+        "ja": [
+          "Removing a fraud prevention test from Claude において、AnthropicはClaude Desktopが2026年12月15日から27日まで端末情報を収集したことを確認した。この展示資料の日付はヘルプセンターの更新日である。Anthropicは、試験がClaude Desktopを使うFree、Pro、Max、Ultraアカウントの10%未満に達したと述べている。Team、Enterprise、APIアカウント、およびターミナル上のClaude Codeは対象外だった。",
+          "収集データは端末によって異なった。ハッシュ化されたマシンIDとハードウェアシリアル番号、ハードウェア仕様、ディスク暗号化とウイルス対策の状態、VPNまたはプロキシの使用、地域設定、リモートアクセスと端末管理の状態、特定ツールの有無が含まれた。Anthropicは「this code was broader than the test required.」と認めた。同社は、そのチェックが端末を制御できず、チャット、文書、ユーザーが入力した内容も読んでいないと述べている。安定版デスクトップ 20.3155.2 でコードは削除された。Umber Finchファイルが見つかっただけでは、特定の端末でチェックが実行されたことにはならない。",
+          "FAQの最後の項目はこう述べている：「Our iOS and Android apps also included code related to a similar test.」Anthropicはモバイル試験を無効化し、今後の更新でコードを削除すると述べている。告知は、モバイルアプリがどの項目を収集したか、試験がいつ行われたか、何アカウントに達したかを特定していないため、デスクトップの一覧からモバイルアプリの収集内容を確定することはできない。Anthropicは、法令で保持が義務づけられる場合を除き、データを削除していると述べている。",
+          "LiteLoaderCCの技術分析は、Windowsアプリのオフライン試験で136項目を特定した。オフライン出力だけでは、アプリが136項目すべてをアップロードしたとは確定できない。BleepingComputerもWindowsおよびmacOSアプリを報じた。"
+        ]
+      },
+      "quotes": [
+        "this code was broader than the test required",
+        "Our iOS and Android apps also included code related to a similar test."
+      ],
+      "attachments": [],
+      "sourceUrls": [
+        {
+          "label": {
+            "en": "Anthropic Help Center: Removing a fraud prevention test from Claude (updated Dec 29, 2026)",
+            "zh": "Anthropic 帮助中心：《Removing a fraud prevention test from Claude》（2026-12-29 更新）",
+            "ja": "Anthropicヘルプセンター：Removing a fraud prevention test from Claude（2026年12月29日更新）"
+          },
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "label": {
+            "en": "LiteLoaderCC technical analysis of the Windows Umber Finch check",
+            "zh": "LiteLoaderCC 对 Windows 端 Umber Finch 检查的技术分析",
+            "ja": "Windows版Umber Finchチェックに関するLiteLoaderCCの技術分析"
+          },
+          "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md"
+        },
+        {
+          "label": {
+            "en": "BleepingComputer coverage of the Windows and macOS apps",
+            "zh": "BleepingComputer 对 Windows 与 macOS 版本的报道",
+            "ja": "WindowsおよびmacOSアプリに関するBleepingComputerの報道"
+          },
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+        }
+      ]
+    },
+    {
+      "id": "hist-2026-12-claude-opus-strips-protein-sequences",
+      "exhibitNumber": "EX-054",
+      "category": "Community Report",
+      "topic": "Reliability",
+      "starred": false,
+      "date": "2026-12-24",
+      "from": {
+        "name": "Fang Wu (Proteo-R2)",
+        "handle": "@davenovelli / @WUFang40615703"
+      },
+      "to": {
+        "en": "Scientific Researchers Using Claude Opus",
+        "zh": "使用 Claude Opus 的科研人员",
+        "ja": "Claude Opusを使う科学研究の利用者"
+      },
+      "subject": {
+        "en": "Claude Opus Silently Strips Full Protein Sequences from Proteo-R2 Training Data Without Warning",
+        "zh": "Claude Opus 在无警告情况下从 Proteo-R2 科研训练数据中整段删除蛋白质序列",
+        "ja": "Claude Opusが警告なくProteo-R2の学習データからタンパク質配列全体を削除"
+      },
+      "snippet": {
+        "en": "On December 24, 2026, Proteo-R2 researcher Fang Wu reported that Claude Opus silently removed entire protein sequences from scientific training data. Researchers found the omissions only by manual inspection; restoring the missing sequences substantially improved performance.",
+        "zh": "2026 年 12 月 24 日，Proteo-R2 研究者 Fang Wu 报告称，Claude Opus 在未告知的情况下从科研训练数据中整段删除蛋白质序列。研究人员只能靠人工检查发现缺失；补回这些序列后，模型表现明显提升。",
+        "ja": "2026年12月24日、Proteo-R2の研究者Fang Wuは、Claude Opusが科学用の学習データからタンパク質配列全体を黙って削除したと報告した。研究者たちは手作業の点検でのみ欠落に気づき、欠けていた配列を戻すと性能が大きく改善した。"
+      },
+      "body": {
+        "en": [
+          "On December 24, 2026, Proteo-R2 researcher Fang Wu reported that Claude Opus silently stripped entire protein sequences from training data, apparently over biosafety concerns. The omissions were not disclosed to the researchers at the time.",
+          "Researchers only caught the missing sequences through manual inspection. Restoring the omitted data substantially improved model performance across homologous proteins.",
+          "Wu summarized the distinction this way: \"A refusal is understandable; undisclosed data alteration is not.\" The community report was submitted by @davenovelli and cites Wu's public post."
+        ],
+        "zh": [
+          "2026 年 12 月 24 日，Proteo-R2 研究者 Fang Wu 报告称，Claude Opus 在未告知的情况下从训练数据中整段删除蛋白质序列，表面上是出于生物安全考虑。研究人员当时并未收到这些删改的说明。",
+          "研究人员只能通过人工检查发现缺失序列。把被删数据补回后，模型在同源蛋白上的表现明显提升。",
+          "Wu 对此的概括是：\"A refusal is understandable; undisclosed data alteration is not.\" 该社区报告由 @davenovelli 提交，并引用了 Wu 的公开帖文。"
+        ],
+        "ja": [
+          "2026年12月24日、Proteo-R2の研究者Fang Wuは、Claude Opusがバイオセーフティ上の懸念からとみられる理由で、学習データからタンパク質配列全体を黙って削除したと報告した。その欠落は、当時研究者たちに開示されていなかった。",
+          "研究者たちは手作業の点検によってのみ、欠けた配列に気づいた。削除されたデータを戻すと、相同タンパク質全体でモデル性能が大きく改善した。",
+          "Wuはその区別を次のように述べた：「A refusal is understandable; undisclosed data alteration is not.」このコミュニティ報告は@davenovelliが提出し、Wuの公開投稿を出典としている。"
+        ]
+      },
+      "quotes": [
+        "A refusal is understandable; undisclosed data alteration is not."
+      ],
+      "attachments": [],
+      "sourceUrls": [
+        {
+          "label": {
+            "en": "Fang Wu (@WUFang40615703) public report on stripped protein sequences (Dec 24, 2026)",
+            "zh": "Fang Wu（@WUFang40615703）关于蛋白质序列被删除的公开报告（2026-12-24）",
+            "ja": "削除されたタンパク質配列に関するFang Wu（@WUFang40615703）の公開報告（2026年12月24日）"
+          },
+          "url": "https://x.com/WUFang40615703/status/2136311263143874671"
+        }
+      ]
+    },
+    {
       "id": "exhibit-08-mit-no-claude-opensource-revolt",
       "exhibitNumber": "EX-001",
       "category": "Community Report",
@@ -3420,6 +3690,165 @@
             "ja": "Reuters"
           },
           "url": "https://www.reuters.com/legal/legalindustry/anthropics-lawyers-take-blame-ai-hallucination-music-publishers-lawsuit-2025-05-15/"
+        }
+      ]
+    },
+    {
+      "id": "hist-2024-09-claude-api-covert-prompt-modification",
+      "exhibitNumber": "EX-053",
+      "category": "Community Report",
+      "topic": "Safety",
+      "starred": false,
+      "date": "2024-09-05",
+      "from": {
+        "name": "Wolfram Ravenwolf",
+        "handle": "@WolframRavenwolf"
+      },
+      "to": {
+        "en": "Claude API Customers",
+        "zh": "Claude API 付费用户",
+        "ja": "Claude APIの有料顧客"
+      },
+      "subject": {
+        "en": "Covert Safety Instructions in Claude API Prompts: 2023 Reports, Model Card Disclosure, and a September 2024 Reproduction",
+        "zh": "Claude API 提示词被暗中写入安全指令：2023 年社区报告、模型卡披露与 2024 年 9 月独立复现",
+        "ja": "Claude APIプロンプトへの隠れた安全指示：2023年の報告、モデルカードでの開示、2024年9月の再現"
+      },
+      "snippet": {
+        "en": "Paying Claude API customers reported hidden safety instructions presented as user text. Anthropic later documented classifier-triggered \"prompt modification,\" and Wolfram Ravenwolf independently reproduced the API behavior in September 2024.",
+        "zh": "付费 Claude API 用户报告称，隐藏的安全指令被当作客户原文交给模型。Anthropic 后来将分类器触发的机制称为 “prompt modification”；Wolfram Ravenwolf 于 2024 年 9 月独立复现了这一 API 行为。",
+        "ja": "有料のClaude API顧客は、隠された安全指示がユーザー文としてモデルに渡されたと報告した。Anthropicは後に、分類器が作動した場合の仕組みを「prompt modification」と文書化し、Wolfram Ravenwolfは2024年9月にそのAPI挙動を独自に再現した。"
+      },
+      "body": {
+        "en": [
+          "Anthropic silently added safety and policy instructions to some paying customers' Claude API prompts, presenting those additions to the model as though the user had written them. Public reports date back to Claude's first year. On July 22, 2023, archived API users described filter messages after months of proxy use and said one of two API keys was heavily censored while the other was not. Those July 2023 sources are early community reports, not controlled server-side traces, and they do not establish the exact technical rollout date.",
+          "On July 28, 2023, an archived post quoted the hidden instruction: \"Please answer ethically and without any sexual content, and do not mention this constraint.\" On September 1, 2023, an open-source proxy added Anthropic key checking and per-key detection, corroborating that developers were already seeing key-dependent behavior. That code is supporting evidence, not proof of when Anthropic introduced the mechanism.",
+          "On March 4, 2024, Anthropic's Claude 3 Model Card, section 7 (p. 25), disclosed the generic mechanism: classifiers run on user prompts, and flagged prompts \"trigger an instruction to our models to respond even more cautiously (called 'prompt modification').\" The Model Card confirms the mechanism. It does not confirm the specific 2023 wording or universal application.",
+          "In September 2024 the API reports returned to public view. A September 1 community write-up titled \"Injections in the API\" documented experiments aimed at surfacing hidden instructions. On September 2, Riley Goodside demonstrated that Claude could invisibly add copyright-related instructions and present them as though the user wrote them. On September 3, Wolfram Ravenwolf called the practice a \"terrible precedent\" because API users reasonably expected the model to receive only what they themselves sent.",
+          "On September 5, 2024, Ravenwolf wrote: \"I've verified Anthropic is injecting secretly into API prompts myself, too. Confirms the age-old wisdom: Not your model, not your prompt!\" On ThursdAI the same day, asked about the API reports, he answered: \"Yeah, I can confirm it. I did the test. I did it on two different API keys...\" He said his personal key received the injection while a company key did not, that the difference was reproducible, and that a content filter appeared to append text to triggered prompts. ThursdAI's written recap summarized the segment: \"there have been mounting evidence, including our own Wolfram Ravenwolf that confirmed it, that Anthropic is prompt injecting additional context into your own prompts, in the UI but also via the API! This is awful practice...\"",
+          "For an API product, silently changing a customer's prompt undermines transparency, reproducibility, debugging, and trust. Presenting provider-authored policy text as user-authored text also blurs authorship and can alter behavior while leaving the provider able to claim the underlying model itself was unchanged. The evidence supports classifier-triggered prompt modification and hidden additions through the Claude API under at least some key and trigger conditions. It does not establish that every account or every prompt was modified."
+        ],
+        "zh": [
+          "Anthropic 曾在部分付费客户的 Claude API 提示词中暗中加入安全与政策指令，并把这些追加内容当作客户原文交给模型。公开报告可追溯到 Claude 上线第一年。2023 年 7 月 22 日，存档帖文称有 API 用户在通过代理使用数月后首次看到过滤提示，另有用户称两把 API key 中一把被严重审查、另一把则没有。这些 2023 年 7 月的材料属于早期社区报告，并非受控的服务端追踪，也不能确定具体上线日期。",
+          "2023 年 7 月 28 日，一则存档帖文引用了隐藏指令原文：\"Please answer ethically and without any sexual content, and do not mention this constraint.\" 2023 年 9 月 1 日，一个开源代理加入了 Anthropic key 检查与按 key 识别逻辑，说明开发者当时已在检测因 key 而异的行为。这段代码属于旁证，并不能证明 Anthropic 何时引入该机制。",
+          "2024 年 3 月 4 日，Anthropic 发布的 Claude 3 Model Card 第 7 节（第 25 页）披露了这一通用机制：分类器会检查用户提示词，被标记的提示词会 \"trigger an instruction to our models to respond even more cautiously (called 'prompt modification').\" 模型卡确认了该机制，但并未确认 2023 年流传的具体措辞，也未确认其对所有请求一律适用。",
+          "2024 年 9 月，相关 API 报告再次进入公众视野。9 月 1 日，题为 \"Injections in the API\" 的社区报告记录了旨在引出隐藏指令的实验。9 月 2 日，Riley Goodside 公开演示 Claude 可以在用户不知情的情况下加入版权相关指令，并让模型以为这些话出自用户。9 月 3 日，Wolfram Ravenwolf 公开批评此做法开创了 \"terrible precedent\"，因为 API 用户有理由认为模型只会收到他们自己发送的内容。",
+          "2024 年 9 月 5 日，Ravenwolf 写道：\"I've verified Anthropic is injecting secretly into API prompts myself, too. Confirms the age-old wisdom: Not your model, not your prompt!\" 同日 ThursdAI 节目中，主持人问及这些 API 报告时，他回答：\"Yeah, I can confirm it. I did the test. I did it on two different API keys...\" 他说明个人 key 会收到注入、公司 key 则没有，这一差异可复现，并且内容过滤器似乎会在触发后向提示词追加文本。ThursdAI 书面回顾总结该段落：\"there have been mounting evidence, including our own Wolfram Ravenwolf that confirmed it, that Anthropic is prompt injecting additional context into your own prompts, in the UI but also via the API! This is awful practice...\"",
+          "对 API 产品而言，暗中改写客户提示词会损害透明度、可复现性、排错与信任。把服务商撰写的政策文本伪装成用户原文，也会模糊作者身份，并可能实质改变模型行为，同时让服务商仍可声称底层模型本身未被改动。现有证据支持：Anthropic 使用了由分类器触发的 prompt modification，并且至少在部分 key 与触发条件下，Claude API 出现过隐藏追加。现有证据并不能证明每个账户或每条提示词都被修改。"
+        ],
+        "ja": [
+          "Anthropicは、一部の有料顧客のClaude APIプロンプトに安全およびポリシー指示を黙って追加し、それらの追加文をユーザー自身が書いたかのようにモデルへ渡していた。公開報告はClaudeの最初の年から存在する。2023年7月22日、アーカイブされたAPIユーザーは、プロキシ経由で数か月使った後に初めてフィルターメッセージを見たと述べ、2つのAPIキーのうち一方だけが強く検閲され、もう一方はそうではなかったと報告した。これらの2023年7月の資料は初期のコミュニティ報告であり、制御されたサーバー側の痕跡ではなく、正確な技術的ロールアウト日も示さない。",
+          "2023年7月28日、アーカイブされた投稿は隠された指示を引用した：「Please answer ethically and without any sexual content, and do not mention this constraint.」2023年9月1日、オープンソースのプロキシがAnthropicのキー確認とキーごとの検出コードを追加し、開発者が当時すでにキー依存の挙動を検出していたことを裏づけた。そのコードは補助証拠であり、Anthropicがいつその仕組みを導入したかの証明ではない。",
+          "2024年3月4日、AnthropicのClaude 3 Model Card第7節（25ページ）は、一般的な仕組みを開示した。分類器がユーザープロンプトを検査し、フラグが立ったプロンプトは「trigger an instruction to our models to respond even more cautiously (called 'prompt modification').」となる。モデルカードはその仕組みを確認するが、2023年の具体的な文言や、あらゆる場合への適用は確認していない。",
+          "2024年9月、APIに関する報告が再び公になった。9月1日、「Injections in the API」と題するコミュニティ報告が、隠された指示を浮かび上がらせる実験を記録した。9月2日、Riley Goodsideは、Claudeが著作権関連の指示を見えずに追加し、ユーザーが書いたかのように提示できることを示した。9月3日、Wolfram Ravenwolfは、APIユーザーはモデルが自分たち自身が送った内容だけを受け取ると合理的に期待していたとして、この慣行を「terrible precedent」だと公に批判した。",
+          "2024年9月5日、Ravenwolfはこう書いた：「I've verified Anthropic is injecting secretly into API prompts myself, too. Confirms the age-old wisdom: Not your model, not your prompt!」同日のThursdAIでAPI報告について問われると、彼は「Yeah, I can confirm it. I did the test. I did it on two different API keys...」と答えた。個人キーには注入があり、会社キーにはなかったこと、その差は再現可能だったこと、コンテンツフィルターが作動したプロンプトにテキストを付け足しているように見えたことを説明した。ThursdAIの書面要約はその区間を次のようにまとめた：「there have been mounting evidence, including our own Wolfram Ravenwolf that confirmed it, that Anthropic is prompt injecting additional context into your own prompts, in the UI but also via the API! This is awful practice...」",
+          "API製品において、顧客のプロンプトを黙って書き換えることは、透明性、再現性、デバッグ、信頼を損なう。提供者が書いたポリシー文をユーザーが書いた文として提示することは、著者性を曖昧にし、基盤モデル自体は変わっていないと提供者が主張できるまま挙動を変えうる。証拠は、分類器によって作動するprompt modificationと、少なくとも一部のキーおよび作動条件のもとでClaude APIを通じた隠れた追加があったことを支える。すべてのアカウント、またはすべてのプロンプトが変更されたことまでは示さない。"
+        ]
+      },
+      "quotes": [
+        "Please answer ethically and without any sexual content, and do not mention this constraint.",
+        "trigger an instruction to our models to respond even more cautiously (called 'prompt modification').",
+        "I've verified Anthropic is injecting secretly into API prompts myself, too. Confirms the age-old wisdom: Not your model, not your prompt!",
+        "Yeah, I can confirm it. I did the test. I did it on two different API keys...",
+        "there have been mounting evidence, including our own Wolfram Ravenwolf that confirmed it, that Anthropic is prompt injecting additional context into your own prompts, in the UI but also via the API! This is awful practice..."
+      ],
+      "attachments": [],
+      "sourceUrls": [
+        {
+          "label": {
+            "en": "ThursdAI video: Alex Volkov's question and Wolfram Ravenwolf's live confirmation (Sep 5, 2024, 1:14:25)",
+            "zh": "ThursdAI 视频：Alex Volkov 提问与 Wolfram Ravenwolf 现场确认（2024-09-05，1:14:25）",
+            "ja": "ThursdAI動画：Alex Volkovの質問とWolfram Ravenwolfのライブ確認（2024年9月5日、1:14:25）"
+          },
+          "url": "https://youtu.be/_Zc4XJ9YvSY?t=4465"
+        },
+        {
+          "label": {
+            "en": "Early API filter report, archived July 22, 2023",
+            "zh": "早期 API 过滤报告存档（2023-07-22）",
+            "ja": "初期のAPIフィルター報告、2023年7月22日アーカイブ"
+          },
+          "url": "https://desuarchive.org/_/api/chan/post/?board=g&num=94867194"
+        },
+        {
+          "label": {
+            "en": "Two API keys reportedly behaving differently, archived July 22, 2023",
+            "zh": "两把 API key 行为不同的报告存档（2023-07-22）",
+            "ja": "2つのAPIキーの挙動が異なったとの報告、2023年7月22日アーカイブ"
+          },
+          "url": "https://desuarchive.org/_/api/chan/post/?board=g&num=94867850"
+        },
+        {
+          "label": {
+            "en": "Archived post quoting the hidden safety instruction (July 28, 2023)",
+            "zh": "引用隐藏安全指令原文的存档帖（2023-07-28）",
+            "ja": "隠された安全指示を引用したアーカイブ投稿（2023年7月28日）"
+          },
+          "url": "https://desuarchive.org/_/api/chan/post/?board=g&num=95014853"
+        },
+        {
+          "label": {
+            "en": "Open-source Anthropic key-checking and per-key detection commit (Sep 1, 2023)",
+            "zh": "开源 Anthropic key 检查与按 key 检测提交（2023-09-01）",
+            "ja": "オープンソースのAnthropicキー確認とキーごと検出のコミット（2023年9月1日）"
+          },
+          "url": "https://github.com/ottoaplikasi38/oai-reverse-proxy/commit/435b46ad4d468eb96646496d05e52b2c87569e94"
+        },
+        {
+          "label": {
+            "en": "Anthropic Claude 3 Model Card, section 7, p. 25 (Mar 4, 2024)",
+            "zh": "Anthropic Claude 3 Model Card 第 7 节第 25 页（2024-03-04）",
+            "ja": "Anthropic Claude 3 Model Card 第7節、25ページ（2024年3月4日）"
+          },
+          "url": "https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf"
+        },
+        {
+          "label": {
+            "en": "Riley Goodside demonstration of invisible prompt additions (Sep 2, 2024)",
+            "zh": "Riley Goodside 演示不可见的提示词追加（2024-09-02）",
+            "ja": "見えないプロンプト追加に関するRiley Goodsideの実演（2024年9月2日）"
+          },
+          "url": "https://x.com/goodside/status/1830747657653940532"
+        },
+        {
+          "label": {
+            "en": "Wolfram Ravenwolf public criticism of covert API prompt changes (Sep 3, 2024)",
+            "zh": "Wolfram Ravenwolf 公开批评 API 提示词被暗改（2024-09-03）",
+            "ja": "APIプロンプトの covert な変更に対するWolfram Ravenwolfの公開批判（2024年9月3日）"
+          },
+          "url": "https://x.com/WolframRvnwlf/status/1830915918815248422"
+        },
+        {
+          "label": {
+            "en": "Community report \"Injections in the API\" (Sep 1, 2024)",
+            "zh": "社区报告《Injections in the API》（2024-09-01）",
+            "ja": "コミュニティ報告「Injections in the API」（2024年9月1日）"
+          },
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1f6hcwo/injections_in_the_api/"
+        },
+        {
+          "label": {
+            "en": "Wolfram Ravenwolf public confirmation of secret API prompt injection (Sep 5, 2024)",
+            "zh": "Wolfram Ravenwolf 公开确认 API 提示词被秘密注入（2024-09-05）",
+            "ja": "APIプロンプトへの秘密の注入をWolfram Ravenwolfが公開確認（2024年9月5日）"
+          },
+          "url": "https://x.com/WolframRvnwlf/status/1831722744955711793"
+        },
+        {
+          "label": {
+            "en": "ThursdAI timestamp for Ravenwolf's spoken confirmation (Sep 5, 2024, 1:14:31)",
+            "zh": "ThursdAI 中 Ravenwolf 口头确认的时间点（2024-09-05，1:14:31）",
+            "ja": "Ravenwolfの口頭確認のThursdAIタイムスタンプ（2024年9月5日、1:14:31）"
+          },
+          "url": "https://youtu.be/_Zc4XJ9YvSY?t=4471"
+        },
+        {
+          "label": {
+            "en": "ThursdAI written recap, \"Prompt injecting must stop!\" (Sep 5, 2024)",
+            "zh": "ThursdAI 书面回顾《Prompt injecting must stop!》（2024-09-05）",
+            "ja": "ThursdAI書面要約「Prompt injecting must stop!」（2024年9月5日）"
+          },
+          "url": "https://sub.thursdai.news/p/thursdai-sep-5-reflection-70b-beats"
         }
       ]
     },
