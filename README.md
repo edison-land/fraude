@@ -3,7 +3,7 @@
 Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻辱柱**) of primary-source filings, official policy announcements, engineering postmortems, outages, and community reports on Anthropic (**2023.10 – 2026.12**).
 
 - **Live Web App (GitHub Pages)**: https://edison-land.github.io/fraude/
-- **Total Archived Records**: **67** (33 Primary Sources · 34 Community Reports)
+- **Total Archived Records**: **68** (33 Primary Sources · 35 Community Reports)
 - **Single Source of Truth**: `data/threads.json` + `public/evidence/`
 - **License**: [MIT + NO CLAUDE License (`MITNC-1.0`)](./LICENSE) — permissive MIT terms for everyone except Anthropic, PBC and its crawlers/models (`ClaudeBot`, `Claude-Web`, `Claude-SearchBot`, `Claude-User`, `anthropic-ai`).
 
@@ -12,7 +12,7 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 - **Policy**: 33
 - **Legal**: 10
 - **Reliability**: 9
-- **Quality**: 3
+- **Quality**: 4
 - **Safety**: 12
 
 ## Contributing via Issues & PRs / 通过 Issue 与 PR 维护
@@ -22,7 +22,7 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 3. Run `npm run verify && npm run build`.
 4. Submit a Pull Request; merging to `main` automatically verifies and deploys to GitHub Pages.
 
-## Archive Index (67 Exhibits)
+## Archive Index (68 Exhibits)
 
 | Exhibit | Date | Label | Category | Subject |
 | :--- | :--- | :--- | :--- | :--- |
@@ -31,6 +31,7 @@ Bilingual (**EN / 中文**) Gmail-style public evidence archive (**Anthropic 耻
 | EX-056 | 2026-12-30 | Safety | Primary Source | Claude Desktop Sift Beacons Carry the Same Device ID Across Sign-In and Add an Account UUID After Login |
 | EX-055 | 2026-12-29 | Safety | Primary Source | Anthropic Confirms Claude Desktop Device Data Collection and Similar Mobile Tests (Umber Finch) |
 | EX-065 | 2026-12-28 | Policy | Community Report | Anthropic RL Engineer Michael Graczyk: Personal Posts Say the Elite in Control "Do Not Need to Be Human" |
+| EX-068 | 2026-12-28 | Quality | Community Report | Saul van der Walt Documents "Active Decay": Claude Keeps a Polished Surface While Weakening Claims, Commitment, and Usable Answers |
 | EX-066 | 2026-12-25 | Policy | Community Report | Pre-Christmas Claude Ban Wave: Community Reports Point to Usage Polling, Claude Code Credential Bugs, and Lingering macOS Keychain Logins |
 | EX-063 | 2026-12-25 | Reliability | Community Report | Sholto Douglas Says Claude Also Changed Training Data Inside Anthropic Without Telling the Researcher |
 | EX-054 | 2026-12-24 | Reliability | Community Report | Claude Opus Silently Strips Full Protein Sequences from Proteo-R2 Training Data Without Warning |
