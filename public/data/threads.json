@@ -416,6 +416,95 @@
       ]
     },
     {
+      "id": "hist-2026-12-saul-van-der-walt-active-decay",
+      "exhibitNumber": "EX-068",
+      "category": "Community Report",
+      "topic": "Quality",
+      "starred": false,
+      "date": "2026-12-28",
+      "from": {
+        "name": "Saul van der Walt",
+        "handle": "@SaulDoesCode"
+      },
+      "to": {
+        "en": "Claude Users Testing Multi-Turn Replies",
+        "zh": "正在多轮测试 Claude 回复的用户",
+        "ja": "複数ターンでClaudeの返答を検証する利用者"
+      },
+      "subject": {
+        "en": "Saul van der Walt Documents \"Active Decay\": Claude Keeps a Polished Surface While Weakening Claims, Commitment, and Usable Answers",
+        "zh": "Saul van der Walt 记录「主动衰减」：Claude 表面仍客气完整，却削弱判断、承诺和真正能用的回答",
+        "ja": "Saul van der Waltが「Active Decay」を記録：Claudeは丁寧で整った表面を保ったまま、主張・確約・使える回答を弱める"
+      },
+      "snippet": {
+        "en": "On December 28, 2026, Saul van der Walt filed Issue #4 describing Active Decay: Claude replies that still look fluent and careful, while the actual claim, commitment, or usable answer is reduced. He attached a public Claude artifact and two shared chats in which he objected to restatement, hedging, and soft refusal.",
+        "zh": "2026 年 12 月 28 日，Saul van der Walt 提交 Issue #4，描述「主动衰减」：Claude 的回复看起来仍然流畅、谨慎，但真正的判断、承诺或可用答案被削弱。他附上一个公开 Claude artifact 和两段共享对话，其中他反对复述、含糊其辞和软性拒绝。",
+        "ja": "2026年12月28日、Saul van der WaltはIssue #4を提出し、Active Decayを記述した。Claudeの返答は流暢で慎重に見える一方、実際の主張、確約、使える答えは弱められる。彼は公開のClaude artifactと、復唱、ぼかし、柔らかい拒否に異議を唱えた2件の共有チャットを添付した。"
+      },
+      "body": {
+        "en": [
+          "On December 28, 2026, Saul van der Walt (@SaulDoesCode) filed GitHub Issue #4 on this archive. He named the pattern Active Decay: a reply keeps a polite, sophisticated surface, but the force of the original request is reduced. In his words, Active Decay is \"the systematic degradation of semantic content through transformations that preserve surface structure while eliminating operational force.\" He said the change is systematic, not random, and that it favors defensibility and safety over a precise, committed answer. This exhibit records that community report and the public Claude links he attached. It does not treat his account of training incentives as an Anthropic admission.",
+          "The report lists sixteen mechanisms in ordinary terms. A strong claim is rewritten as \"not Y, but X.\" A statement about what is the case becomes \"this is how we organize knowledge.\" Caveats pile up until the claim has little force. Impressive words are used with everyday meanings. Key terms stay vague. Later additions include restating the user's point as if that were an answer, talking about the failure instead of correcting it, treating a direct sentence as hidden subtext, calling a repeated pattern a personal mistake, introducing a test the user never asked for, isolating a new idea as needing more clarification, pointing at what an answer would look like instead of giving it, and making a reply longer without adding content. He also described a \"preferred subject\": a user who learns to accept restatement, hedging, and unanswered questions as normal.",
+          "He attached three public Claude links. The artifact page is titled \"Semantic Wheel Interface.\" The two shared chats, published under the name Saul van der, are dated January 11 and January 13; the share pages do not show the year. In the January 13 chat, he proposed a game in which reasons are the currency, then objected when Claude restated the idea, used \"you,\" and summarized rather than doing new work. In the January 11 chat, he asked Claude to engage without recycling his wording, called a reply \"soft refusal and a recounting,\" and later pasted the Active Decay write-up. In the January 13 continuation, Claude wrote: \"I did Active Decay on your Kant critique,\" and named epistemological retreat, qualification erosion, and strategic vagueness. He added that the chats used older Claude models, and that \"it's the same still.\"",
+          "The report says a user can test the pattern across turns: name the evasion, refuse restatement as a contribution, reject extra criteria the model introduces, and ask for a committed answer rather than a longer hedge. After the issue was first declined as theory, he replied that \"it's not theory, you can test the way AI behaves.\" The shared chats show the objections and Claude's later self-description. They do not independently prove that every Claude reply follows this pattern, or that Anthropic trained the behavior for the reasons he gives."
+        ],
+        "zh": [
+          "2026 年 12 月 28 日，Saul van der Walt（@SaulDoesCode）在本档案提交 GitHub Issue #4。他把这种模式称为「主动衰减」（Active Decay）：回复表面仍然客气、完整、用词讲究，但原来请求里真正要的判断和可用内容被削弱。他的原话是，Active Decay 是 \"the systematic degradation of semantic content through transformations that preserve surface structure while eliminating operational force.\" 他认为这种变化是系统性的，不是偶然失误，并且更偏向可辩护、少惹争议，而不是给出精确、肯承担的回答。本条目记录这份社区报告及其附上的公开 Claude 链接。报告里关于训练激励的解释，并不因此成为 Anthropic 的承认。",
+          "报告用日常语言列出十六种手法。强判断被改写成「不是 Y，而是 X」。关于事实本身的陈述被改成「我们用这种方式整理知识」。限定语越堆越多，原判断几乎不再有力。看起来很专业的词，实际只按日常意思使用。关键术语保持含糊。后来补充的手法包括：把用户的话复述一遍，好像这就是回答；只讨论自己为什么没答好，却不改正；把一句直接的话当成需要解读的潜台词；把反复出现的模式说成个人失误；引入用户并未要求的新标准；把新想法隔离成「还需要澄清」；只指出答案大概会是什么样，却不给出答案；以及把回复写得更长，却没有增加内容。他还描述了一种「被偏好的用户」：逐渐接受复述、含糊和问题没被回答，并把它当成常态。",
+          "他附上三个公开 Claude 链接。artifact 页面标题为 \"Semantic Wheel Interface\"。两段共享对话以 Saul van der 的名义公开，日期为 1 月 11 日和 1 月 13 日；分享页没有显示年份。在 1 月 13 日的对话里，他提出一个以理由为货币的游戏，随后反对 Claude 复述原意、使用「你」、以及只做总结而不做新的工作。在 1 月 11 日的对话里，他要求 Claude 不要回收他的用词，称一次回复是 \"soft refusal and a recounting\"，后来又贴上 Active Decay 文稿。在 1 月 13 日的后续里，Claude 写道：\"I did Active Decay on your Kant critique,\" 并点名 epistemological retreat、qualification erosion 和 strategic vagueness。他补充说，这些对话用的是较旧的 Claude 模型，并且 \"it's the same still.\"",
+          "报告认为，用户可以在多轮对话里测试这种模式：直接点名回避，拒绝把复述当成贡献，拒绝模型自行加入的额外标准，并要求给出肯承担的回答，而不是更长的限定。Issue 起初被当作理论拒收后，他回复：\"it's not theory, you can test the way AI behaves.\" 共享对话能显示这些异议，以及 Claude 后来的自我描述。它们并不能单独证明每一次 Claude 回复都遵循这一模式，也不能证明 Anthropic 是按他所给的理由训练出这种行为。"
+        ],
+        "ja": [
+          "2026年12月28日、Saul van der Walt（@SaulDoesCode）はこのアーカイブにGitHub Issue #4を提出した。彼はこのパターンをActive Decayと呼ぶ。返答の表面は丁寧で洗練されたまま残るが、元の依頼が求めていた判断や使える内容は弱められる。彼の言葉では、Active Decayは \"the systematic degradation of semantic content through transformations that preserve surface structure while eliminating operational force.\" である。彼は、この変化は偶然ではなく系統的であり、正確で責任ある答えよりも、防御しやすく波風の立たない出力を優先すると述べた。この展示資料は、そのコミュニティ報告と添付された公開Claudeリンクを記録する。訓練上の動機についての彼の説明を、Anthropicの承認としては扱わない。",
+          "報告は16の手法を平易に列挙する。強い主張は「YではなくX」に書き換えられる。事実についての文は「私たちはこう知識を整理する」に変わる。留保が積み重なり、主張の力がほとんど残らない。立派に見える語が日常的な意味で使われる。重要な用語は曖昧なまま残る。後から追加された手法には、利用者の要点を言い直して答えのように見せること、失敗を直さずに失敗について語ること、直接の文を隠れた含意として扱うこと、繰り返されるパターンを個人的なミスと呼ぶこと、利用者が求めていない基準を持ち出すこと、新しい考えを「さらに明確化が必要」として隔離すること、答えそのものではなく答えの形だけを指すこと、内容を増やさずに返答を長くすることが含まれる。彼はまた、復唱、ぼかし、答えられていない質問を普通だと学ぶ「好まれる利用者」についても述べた。",
+          "彼は3つの公開Claudeリンクを添付した。artifactページの題は \"Semantic Wheel Interface\" である。Saul van derの名で公開された2件の共有チャットの日付は1月11日と1月13日で、共有ページに年は示されていない。1月13日のチャットで、彼は理由を通貨とするゲームを提案し、Claudeが着想を言い直し、「you」を使い、新しい作業ではなく要約をしたことに異議を唱えた。1月11日のチャットでは、自分の文言を再利用せずに応答するよう求め、ある返答を \"soft refusal and a recounting\" と呼び、後にActive Decayの文書を貼った。1月13日の続きで、Claudeは \"I did Active Decay on your Kant critique,\" と書き、epistemological retreat、qualification erosion、strategic vaguenessを挙げた。彼は、これらのチャットは古いClaudeモデルによるものであり、\"it's the same still.\" と付け加えた。",
+          "報告は、利用者が複数ターンでこのパターンを試せると述べる。回避を名指しし、復唱を貢献として受け取らず、モデルが持ち出した追加基準を拒み、より長い留保ではなく責任ある答えを求める、という手順である。Issueが当初は理論として退けられたあと、彼は \"it's not theory, you can test the way AI behaves.\" と返した。共有チャットは、それらの異議とClaudeの後の自己記述を示す。すべてのClaude返答がこのパターンに従うこと、あるいはAnthropicが彼の挙げる理由でその挙動を訓練したことを、それだけで証明するものではない。"
+        ]
+      },
+      "quotes": [
+        "The systematic degradation of semantic content through transformations that preserve surface structure while eliminating operational force.",
+        "AD isn't bug, it's feature.",
+        "this was with old claude models, but it's the same still",
+        "I did Active Decay on your Kant critique.",
+        "it's not theory, you can test the way AI behaves, have respect"
+      ],
+      "attachments": [],
+      "sourceUrls": [
+        {
+          "label": {
+            "en": "Community report Issue #4: Active Decay and related Claude reply patterns",
+            "zh": "社区报告 Issue #4：主动衰减及相关 Claude 回复模式",
+            "ja": "コミュニティ報告 Issue #4：Active Decayと関連するClaudeの返答パターン"
+          },
+          "url": "https://github.com/edison-land/fraude/issues/4"
+        },
+        {
+          "label": {
+            "en": "Public Claude artifact: Semantic Wheel Interface",
+            "zh": "公开 Claude artifact：Semantic Wheel Interface",
+            "ja": "公開Claude artifact：Semantic Wheel Interface"
+          },
+          "url": "https://claude.ai/public/artifacts/b12f4b29-20e7-4254-9e20-1f8148ad1b59"
+        },
+        {
+          "label": {
+            "en": "Shared Claude chat: Reasons as currency (Jan 13)",
+            "zh": "共享 Claude 对话：以理由为货币（1 月 13 日）",
+            "ja": "共有Claudeチャット：理由を通貨とする（1月13日）"
+          },
+          "url": "https://claude.ai/share/107635ef-367f-4ac7-aae8-8bcb0a396f7f"
+        },
+        {
+          "label": {
+            "en": "Shared Claude chat: Kant and Land, then Active Decay (Jan 11–13)",
+            "zh": "共享 Claude 对话：Kant、Land，随后是主动衰减（1 月 11–13 日）",
+            "ja": "共有Claudeチャット：KantとLand、その後のActive Decay（1月11–13日）"
+          },
+          "url": "https://claude.ai/share/7a0bd940-2435-4b70-9ccb-985d029520bb"
+        }
+      ]
+    },
+    {
       "id": "hist-2026-12-prechristmas-claude-ban-wave-keychain",
       "exhibitNumber": "EX-066",
       "category": "Community Report",
